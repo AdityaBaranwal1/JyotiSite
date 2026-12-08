@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/motion.css">
   <link rel="stylesheet" href="css/admin.css">
   <script type="module" src="js/admin.js"></script>
+  <script type="module" src="js/admin-practice.js"></script>
   <script type="module" src="js/motion.js"></script>
 </head>
 <body>
@@ -76,8 +77,38 @@
           <a class="btn start-btn" href="#note">Write the note on the front page</a>
           <a class="btn start-btn" href="#zoom">Change the meeting link</a>
         </nav>
-        <p class="byline">Changes show on the paper as soon as you make them. Pressed the wrong
-          thing? The <strong>Undo</strong> button at the bottom of the screen takes it back.</p>
+        <p class="desk-live-tip">When you save a change or cancel a date, readers see it right away.
+          Use <strong>Undo</strong> at the bottom to take back your last change.</p>
+      </section>
+
+      <section class="desk-help" aria-labelledby="desk-help-title">
+        <div class="desk-help-intro">
+          <div>
+            <h2 id="desk-help-title">New to the desk?</h2>
+            <p>Try a lesson without changing the live schedule.</p>
+          </div>
+          <div class="desk-practice-choices">
+            <button type="button" class="btn" id="practice-open" aria-haspopup="dialog">Practice a change</button>
+            <button type="button" class="btn" id="practice-open-add" aria-haspopup="dialog">Practice adding a program</button>
+          </div>
+        </div>
+        <details class="desk-guide">
+          <summary>Quick guide</summary>
+          <dl>
+            <dt>Change a program</dt>
+            <dd>Find the date, then press <strong>Change</strong> beside the program. To change just that day,
+              choose <strong>Only</strong> that date. To change later dates too, choose <strong>Every week</strong>
+              or <strong>Every date</strong> and check the starting date. Press <strong>Save</strong> when ready.</dd>
+            <dt>Cancel just one date</dt>
+            <dd>Press <strong>Cancel this date</strong> beside the program. Readers see it marked cancelled.
+              If it's back on, press <strong>Put it back on</strong>.</dd>
+            <dt>Add a program</dt>
+            <dd>Press <strong>Add a new program</strong>. Set the name, date and time, choose how often it meets,
+              then press <strong>Save</strong>. Use <strong>More options</strong> to change how people join.</dd>
+            <dt>Check what readers see</dt>
+            <dd>Press <strong>See the paper</strong> at the bottom of the screen.</dd>
+          </dl>
+        </details>
       </section>
 
       <!-- The dates -->
@@ -162,6 +193,169 @@
         </span>
       </div>
     </main>
+
+    <!-- A rehearsal with sample content only; it never calls the desk's save code. -->
+    <dialog id="practice-dialog" class="desk-practice" aria-labelledby="practice-title" aria-describedby="practice-only">
+      <div class="practice-scroll">
+        <header class="practice-header">
+          <h2 id="practice-title">Practice a schedule change</h2>
+          <p id="practice-only"><strong>Practice only.</strong> Nothing here changes the live schedule.</p>
+        </header>
+        <section class="practice-step" data-practice-step="change-find" hidden>
+          <h3 tabindex="-1"><span>Step 1 of 4</span> Find the program</h3>
+          <p>Press <strong>Change</strong> beside Walking Group.</p>
+          <div class="practice-slip">
+            <div><strong>Walking Group</strong><span class="practice-when">Monday, June 8 at 10:00 AM</span></div>
+            <div class="practice-cue">
+              <span class="practice-arrow" aria-hidden="true">→</span>
+              <button type="button" class="btn" id="practice-change">Change</button>
+            </div>
+          </div>
+        </section>
+        <section class="practice-step" data-practice-step="change-dates" hidden>
+          <h3 tabindex="-1"><span>Step 2 of 4</span> One date or every week?</h3>
+          <p id="practice-date-hint">Both options work in practice.</p>
+          <form method="dialog" id="practice-dates">
+            <fieldset>
+              <legend><span class="practice-arrow practice-picker-arrow" aria-hidden="true">↓</span> Change which dates?</legend>
+              <label class="practice-choice">
+                <input type="radio" name="practice-scope" value="one" aria-labelledby="practice-one-label" aria-describedby="practice-one-note practice-date-feedback">
+                <span><strong id="practice-one-label">Only Monday, June 8</strong>
+                  <span id="practice-one-note" class="practice-when">Other Mondays stay the same.</span></span>
+              </label>
+              <label class="practice-choice">
+                <input type="radio" name="practice-scope" value="all" aria-labelledby="practice-all-label" aria-describedby="practice-all-note practice-date-feedback">
+                <span><strong id="practice-all-label">Every week, from Monday, June 8 on</strong>
+                  <span id="practice-all-note" class="practice-when">This and later Mondays change.</span></span>
+              </label>
+            </fieldset>
+            <p id="practice-date-feedback" class="practice-feedback" role="status"></p>
+            <div class="practice-cue practice-submit">
+              <span class="practice-arrow" aria-hidden="true">→</span>
+              <button type="submit" class="btn">Continue</button>
+            </div>
+          </form>
+        </section>
+        <section class="practice-step" data-practice-step="change-time" hidden>
+          <h3 tabindex="-1"><span>Step 3 of 4</span> Change the time and save</h3>
+          <p>Pick a new start time, then press <strong>Save</strong>.</p>
+          <form method="dialog" id="practice-time">
+            <label for="practice-start">Starts at</label>
+            <div class="practice-cue">
+              <span class="practice-arrow practice-picker-arrow" aria-hidden="true">→</span>
+              <select id="practice-start" aria-describedby="practice-time-feedback">
+                <option value="10">10:00 AM</option>
+                <option value="10:30">10:30 AM</option>
+                <option value="11">11:00 AM</option>
+              </select>
+            </div>
+            <p id="practice-time-feedback" class="practice-feedback" role="status"></p>
+            <div class="practice-cue practice-submit">
+              <span class="practice-arrow" aria-hidden="true">→</span>
+              <button type="submit" class="btn">Save</button>
+            </div>
+          </form>
+        </section>
+        <section class="practice-step" data-practice-step="change-result" hidden>
+          <h3 tabindex="-1"><span>Step 4 of 4</span> Take back the change</h3>
+          <p>See which dates changed. Then press <strong>Undo</strong>.</p>
+          <div class="practice-slip practice-result">
+            <p><span class="save-word">Saved</span><strong>Walking Group</strong></p>
+            <p id="practice-result-scope"></p>
+            <dl class="practice-times">
+              <div><dt>Monday, June 8</dt><dd id="practice-first-time"></dd></div>
+              <div><dt>Monday, June 15</dt><dd id="practice-next-time"></dd></div>
+            </dl>
+            <div class="practice-cue">
+              <span class="practice-arrow" aria-hidden="true">→</span>
+              <button type="button" class="btn" id="practice-undo">Undo</button>
+            </div>
+          </div>
+        </section>
+        <section class="practice-step" data-practice-step="change-done" hidden>
+          <h3 tabindex="-1">Practice change undone</h3>
+          <p>Both Mondays are back to 10:00 AM.</p>
+          <div class="practice-cue" id="practice-replay-cue">
+            <span class="practice-arrow" aria-hidden="true">→</span>
+            <button type="button" class="btn" id="practice-replay"></button>
+          </div>
+          <p id="practice-finished" hidden>You’ve tried both options. Press <strong>Back to the desk</strong> when you’re ready.</p>
+        </section>
+
+        <section class="practice-step" data-practice-step="add-find" hidden>
+          <h3 tabindex="-1"><span>Step 1 of 3</span> Find the date</h3>
+          <p>On the date you want, press <strong>Add a program</strong>.</p>
+          <div class="practice-day">
+            <div class="desk-day-head"><strong class="day-name" id="practice-add-day"></strong></div>
+            <p class="desk-empty">Nothing on this day.</p>
+            <div class="practice-cue">
+              <span class="practice-arrow" aria-hidden="true">→</span>
+              <button type="button" class="btn btn--quiet desk-add" id="practice-add-open"></button>
+            </div>
+          </div>
+        </section>
+        <section class="practice-step" data-practice-step="add-form" hidden>
+          <h3 tabindex="-1"><span>Step 2 of 3</span> Add a program</h3>
+          <form method="dialog" id="practice-add-form" novalidate>
+            <fieldset>
+              <legend>How often?</legend>
+              <label class="practice-choice">
+                <input type="radio" name="practice-repeat" value="once" checked> Just this once
+              </label>
+              <label class="practice-choice">
+                <input type="radio" name="practice-repeat" value="weekly"> <span id="practice-add-weekly"></span>
+              </label>
+            </fieldset>
+            <div class="practice-add-fields">
+              <div>
+                <label for="practice-add-name"><span class="practice-arrow practice-picker-arrow" aria-hidden="true">↓</span> Program name</label>
+                <input type="text" id="practice-add-name" maxlength="120" placeholder="Example: Book Club" required>
+              </div>
+              <div>
+                <label for="practice-add-date">Date</label>
+                <input type="date" id="practice-add-date" required>
+              </div>
+              <div class="practice-add-times">
+                <div><label for="practice-add-start">Starts at</label><select id="practice-add-start"></select></div>
+                <div><label for="practice-add-end">Ends at</label><select id="practice-add-end"><option value="">No end time</option></select></div>
+              </div>
+            </div>
+            <p id="practice-add-feedback" class="practice-feedback" role="status"></p>
+            <div class="practice-add-actions">
+              <div class="practice-cue practice-submit">
+                <span class="practice-arrow" aria-hidden="true">→</span>
+                <button type="submit" class="btn">Save</button>
+              </div>
+              <button type="button" class="btn btn--quiet" id="practice-add-cancel">Never mind</button>
+            </div>
+          </form>
+        </section>
+        <section class="practice-step" data-practice-step="add-result" hidden>
+          <h3 tabindex="-1"><span>Step 3 of 3</span> See what you added</h3>
+          <p>Press <strong>Undo</strong> to take the program off the practice calendar.</p>
+          <div class="practice-slip practice-result">
+            <p><span class="save-word">Saved</span><strong id="practice-added-name"></strong></p>
+            <p id="practice-added-when"></p>
+            <p id="practice-added-repeat"></p>
+            <div class="practice-cue">
+              <span class="practice-arrow" aria-hidden="true">→</span>
+              <button type="button" class="btn" id="practice-add-undo">Undo</button>
+            </div>
+          </div>
+        </section>
+        <section class="practice-step" data-practice-step="add-done" hidden>
+          <h3 tabindex="-1">Practice program removed</h3>
+          <p>The program is off the practice calendar.</p>
+          <div class="practice-cue">
+            <span class="practice-arrow" aria-hidden="true">→</span>
+            <button type="button" class="btn" id="practice-add-again">Try adding another program</button>
+          </div>
+        </section>
+      </div>
+      <footer class="practice-footer">
+        <button type="button" class="btn btn--quiet" id="practice-close">Back to the desk</button>
+      </footer>
+    </dialog>
 
     <!-- ================= THE PAPER, AS READERS SEE IT ================= -->
     <dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-title">

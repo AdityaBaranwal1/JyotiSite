@@ -56,6 +56,152 @@
 /* Jumping to a section should not tuck its heading under the top edge. */
 #desk-view section[id] { scroll-margin-top: 16px; }
 
+/* ---------- help and practice ---------- */
+.desk-live-tip, .desk-help p, .desk-practice p { font-family: var(--font-body); }
+.desk-help {
+  margin-block: 24px 28px;
+  padding: 18px clamp(14px, 3vw, 26px) 4px;
+  border-left: 5px solid var(--accent);
+  background: var(--panel);
+}
+.desk-help-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding-bottom: 14px;
+}
+.desk-help h2 { font-size: calc(var(--text-size) * 1.3); margin-bottom: 4px; }
+.desk-help p { max-width: 48ch; }
+.desk-practice-choices { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.desk-guide { border-top: var(--hairline); }
+.desk-guide summary {
+  padding-block: 10px;
+  min-height: 48px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.desk-guide dl { padding: 4px 0 18px; max-width: 58ch; }
+.desk-guide dt { font-weight: 700; }
+.desk-guide dd + dt { margin-top: 12px; }
+
+.desk-practice {
+  width: min(640px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  padding: 0;
+  border: 3px solid var(--ink);
+  background: var(--panel);
+  color: var(--ink);
+}
+.desk-practice[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.desk-practice::backdrop { background: rgba(31, 45, 80, 0.55); }
+.practice-scroll { overflow-y: auto; overscroll-behavior: contain; }
+.practice-header, .practice-step, .practice-footer { padding: 16px clamp(12px, 4vw, 26px); }
+.practice-header { border-bottom: 1px solid var(--ink); background: var(--accent-soft); }
+.practice-header h2 { margin-bottom: 6px; font-size: calc(var(--text-size) * 1.45); }
+.practice-step { padding-block: 20px; }
+.practice-step h3 { margin-bottom: 8px; }
+/* The heading is focused to announce a new step, but isn't a control. */
+.practice-step h3:focus { outline: none; }
+.practice-step h3 span {
+  display: block;
+  margin-bottom: 5px;
+  font-family: var(--font-body);
+  font-size: var(--text-size);
+}
+.practice-step > p { margin-bottom: 14px; }
+.practice-slip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-block: var(--hairline);
+  background: var(--paper);
+}
+.practice-when { display: block; }
+.practice-cue { display: flex; align-items: center; gap: 8px; }
+.practice-arrow { flex: none; font-size: 1.6em; font-weight: 700; line-height: 1; }
+.practice-step form[data-ready] .practice-picker-arrow,
+.practice-step form:not([data-ready]) .practice-submit .practice-arrow { visibility: hidden; }
+.practice-result { display: grid; justify-content: stretch; gap: 8px; }
+.practice-times { width: min(100%, 22rem); border-top: var(--hairline); }
+.practice-times > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding-block: 6px;
+  border-bottom: var(--hairline);
+}
+.practice-times dd { font-weight: 700; }
+.practice-step fieldset { border: 0; min-width: 0; padding: 0; margin: 0; }
+.practice-step legend, .practice-step label[for] { font-weight: 700; }
+.practice-step legend { padding: 0; margin-bottom: 6px; }
+.practice-choice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.practice-choice:has(:checked) { background: var(--accent-soft); }
+.practice-choice:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.practice-choice input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
+.practice-step select {
+  display: block;
+  width: min(100%, 230px);
+  min-width: 0;
+  min-height: 48px;
+  padding: 6px 10px;
+  margin-block: 6px 8px;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+}
+.practice-feedback:not(:empty) { font-weight: 700; margin-block: 6px 8px; }
+.practice-submit { margin-top: 4px; }
+.practice-day { background: var(--paper); padding-inline: 12px; }
+.practice-day .practice-cue { padding-bottom: 10px; }
+.practice-add-fields { display: grid; gap: 8px; margin-block: 12px; }
+.practice-add-fields label { display: block; }
+.practice-add-fields input, .practice-add-fields select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  margin: 2px 0 0;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  background: var(--panel);
+}
+.practice-add-fields input[type="date"] { width: min(100%, 15rem); }
+.practice-add-times {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 8px 16px;
+}
+.practice-add-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.practice-add-actions .practice-submit { margin-top: 0; }
+#practice-added-name { overflow-wrap: anywhere; }
+.practice-footer { border-top: var(--hairline); }
+.desk-help .btn, .desk-practice .btn { min-height: 48px; white-space: normal; }
+@media (max-width: 480px) {
+  .desk-help .btn, .desk-practice .btn, .desk-practice-choices, .practice-add-actions .practice-submit { width: 100%; }
+  .practice-header, .practice-footer { padding-block: 12px; }
+  .practice-step { padding-block: 16px; }
+  .desk-practice[data-add-lesson] .practice-header h2 { font-size: calc(var(--text-size) * 1.2); }
+  #practice-add-form .practice-choice { margin-bottom: 6px; }
+  .practice-add-fields { margin-block: 8px; }
+}
+
 /* ---------- desk toolbar ---------- */
 .desk-toolbar {
   display: flex;

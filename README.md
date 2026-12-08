@@ -16,6 +16,9 @@ eighty-year-old.
 Editors are seniors too, so **the Editor's Desk** (`/admin`) is built the same way:
 
 - **One password**, no username. A volunteer stays signed in on their device for two months.
+- **Practice a change** and **Practice adding a program** let volunteers try a one-time or
+  weekly change, then use Undo, without touching the real schedule. The **Quick guide** stays
+  on the desk for later reference.
 - **Every change goes on the paper the moment it is made.** There is no "publish" step to
   forget. The **Undo** button at the bottom of the screen takes changes back one at a time,
   and the bar always says in words which change it is ("Yoga cancelled on Monday,
